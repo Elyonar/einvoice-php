@@ -1,6 +1,6 @@
 {
   "sdkVersion": "0.2.3",
-  "generatedFrom": "49d6ee7",
+  "generatedFrom": "65d2cd1",
   "install": "composer require useyona/einvoice-php",
   "quickStart": "<?php\n\ndeclare(strict_types=1);\n\nrequire 'vendor/autoload.php';\n\nuse Useyona\\EInvoice\\EInvoice;\n\n$yona = new EInvoice(['api_key' => (string) getenv('YONA_API_KEY')]);\necho $yona->mode(), \"\\n\"; // 'sandbox' for sk_test_, 'live' for sk_live_\n\n$readiness = $yona->organization->getReadiness();\necho json_encode($readiness, JSON_PRETTY_PRINT), \"\\n\";",
   "recipes": [
@@ -38,7 +38,7 @@
           "title": "Create an item",
           "text": "Save what you sell once and reuse it on every invoice. Amounts are integer minor units (kobo for NGN), sent as strings.",
           "sdk": "$item = $yona->items->create([\n    'name' => \"Laptop {$ref}\",\n    'itemType' => 'goods',\n    'hsnCode' => $hsnCode,\n    'productCategory' => 'Machinery',\n    'unitCode' => 'EA',\n    'unitPriceMinor' => '150000000',\n    'currency' => 'NGN',\n    'taxCategory' => 'STANDARD_VAT',\n    'sku' => \"LAPTOP-{$ref}\",\n]);\necho 'item ', $item['id'], \"\\n\";",
-          "curl": "curl -X POST \"https://gp.useyona.com/i/v1/items\" \\\n  -H \"Authorization: Bearer $YONA_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"name\": \"Consulting hour\",\n  \"itemType\": \"service\",\n  \"productCategory\": \"Machinery\",\n  \"unitCode\": \"EA\",\n  \"unitPriceMinor\": \"150050\",\n  \"currency\": \"NGN\",\n  \"taxCategory\": \"STANDARD_VAT\"\n}'",
+          "curl": "curl -X POST \"https://gp.useyona.com/i/v1/items\" \\\n  -H \"Authorization: Bearer $YONA_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n  \"name\": \"Consulting hour\",\n  \"itemType\": \"service\",\n  \"unitCode\": \"EA\",\n  \"unitPriceMinor\": \"150050\",\n  \"currency\": \"NGN\",\n  \"taxCategory\": \"STANDARD_VAT\"\n}'",
           "operationId": "createItem"
         },
         {

@@ -12,10 +12,10 @@
 #   EINVOICE_JS_TOKEN=<token>          a GitHub token that may read einvoice-js while it is private (CI: a secret)
 set -eu
 
-# einvoice-js at the commit that becomes v0.9.3: snapshot of the 151 API-key operations (managed
-# onboarding by key, and the reads opened to API keys: credit costs, add-ons, collection summary,
-# webhook health), the generator with the PHP emitter, and the webhook vectors.
-EINVOICE_JS_REF="${EINVOICE_JS_REF:-b349066ca08a84d092d0b9be63eabeeb97431f92}"
+# einvoice-js at the commit that becomes v0.9.5: snapshot of the 158 API-key operations (the buyer
+# confirmations for RC numbers and foreign tax ids, R262; the white-label brand operations listed as
+# excluded), the generator with the PHP emitter, and the webhook vectors.
+EINVOICE_JS_REF="${EINVOICE_JS_REF:-d3e637ade077b571eec7b7086f6431227faf5bb1}"
 EINVOICE_JS_REPO="${EINVOICE_JS_REPO:-https://github.com/Elyonar/einvoice-js.git}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CHECK=""
