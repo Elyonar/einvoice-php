@@ -6,6 +6,28 @@ All notable changes to this project will be documented in this file. The format 
 The Yona SDKs are versioned independently of each other and of `@useyona/einvoice-js`; the
 einvoice-js commit (or tag) pinned in `scripts/sync.sh` records which JS release this one tracks.
 
+## 0.2.4 (2026-12-08)
+
+In line with `@useyona/einvoice-js` 0.9.5: the 158 operations an API key may call, 20 documented
+exclusions. No method is removed or renamed.
+
+### Added
+
+- Buyers: the `CreateBuyerDto` and `UpdateBuyerDto` shapes take `exportConfirmed` and `rcConfirmed`;
+  `BuyerViewDto` carries `exportConfirmedAt` and `rcConfirmedAt`. Since 8 December 2026 the API saves
+  a buyer with a foreign tax id only with `'exportConfirmed' => true`, and one with a CAC registration
+  number (`'taxIdType' => 'rn'`) only with `'rcConfirmed' => true`, on create and on an update that
+  sets or changes such a tax id. Upgrade if you create such buyers.
+- `$yona->organization->createSubOrganization()` takes `firstPerson` and `taxId`, which the API
+  accepts from a white-label brand owner's key.
+
+### Changed
+
+- Item and invoice line types carry the API's longer descriptions of `hsnCode`, `productCategory`,
+  `isicCode` and `serviceCategory`: a category is optional when the code is on the tax authority's
+  list.
+- The seven white-label brand operations are listed as excluded until a brands module joins.
+
 ## 0.2.3 (2026-11-21)
 
 In line with `@useyona/einvoice-js` 0.9.3: the 151 operations an API key may call (138 before), 13
