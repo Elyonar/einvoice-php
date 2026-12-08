@@ -27,6 +27,13 @@ final class ExcludedOperations
         ['method' => 'GET', 'path' => '/p/v1/accounts/current/transactions/{id}', 'reason' => 'Payments is not live in production yet (owner, 3 Nov 2026): a method joins with its launch.'],
         ['method' => 'GET', 'path' => '/p/v1/transfers', 'reason' => 'Payments is not live in production yet (owner, 3 Nov 2026): a method joins with its launch.'],
         ['method' => 'GET', 'path' => '/p/v1/transfers/{id}', 'reason' => 'Payments is not live in production yet (owner, 3 Nov 2026): a method joins with its launch.'],
+        ['method' => 'GET', 'path' => '/b/v1/brand/businesses', 'reason' => 'White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first.'],
+        ['method' => 'GET', 'path' => '/b/v1/brand/businesses/{organizationId}', 'reason' => 'White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first.'],
+        ['method' => 'PUT', 'path' => '/b/v1/brand/businesses/{organizationId}/plan', 'reason' => 'White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first.'],
+        ['method' => 'POST', 'path' => '/b/v1/brand/businesses/{organizationId}/suspend', 'reason' => 'White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first.'],
+        ['method' => 'POST', 'path' => '/b/v1/brand/businesses/{organizationId}/release', 'reason' => 'White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first.'],
+        ['method' => 'GET', 'path' => '/b/v1/brand/plans', 'reason' => 'White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first.'],
+        ['method' => 'GET', 'path' => '/b/v1/brand/usage', 'reason' => 'White-label brand API (owner, 8 Dec 2026): a brands module joins in the next release; this one ships the buyer confirmations first.'],
     ];
 
     private function __construct()
