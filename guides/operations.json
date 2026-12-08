@@ -1,8 +1,8 @@
 {
   "language": "php",
   "package": "useyona/einvoice-php",
-  "sdkVersion": "0.2.3",
-  "generatedFrom": "65d2cd1",
+  "sdkVersion": "0.2.4",
+  "generatedFrom": "8aca9c5",
   "setup": "<?php\n\nrequire 'vendor/autoload.php';\n\nuse Useyona\\EInvoice\\EInvoice;\n\n$yona = new EInvoice(['api_key' => (string) getenv('YONA_API_KEY')]);",
   "literal": {
     "string": "single",
